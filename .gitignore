@@ -22,9 +22,9 @@ __pycache__/
 Thumbs.db
 desktop.ini
 
-# --- Modelos treinados e artefactos pesados (Opcional: descomenta se não quiseres subir os .keras) ---
+# --- Modelos treinados e artefactos pesados ---
 # models/*.keras
 # models/*.pkl
 
-# --- Dados brutos (Opcional: descomenta se não quiseres subir os .txt da NASA) ---
+# --- Dados brutos ---
 # data/*.txt
