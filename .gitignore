@@ -1,0 +1,30 @@
+# --- Ambientes Virtuais (MUITO IMPORTANTE: evita carregar milhares de ficheiros) ---
+.venv/
+venv/
+env/
+ENV/
+
+# --- Cache e ficheiros compilados do Python ---
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+
+# --- Jupyter Notebooks (checkpoints temporários) ---
+.ipynb_checkpoints/
+*/.ipynb_checkpoints/*
+
+# --- Editores e Sistema Operativo (VS Code, PyCharm, Windows, macOS) ---
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# --- Modelos treinados e artefactos pesados (Opcional: descomenta se não quiseres subir os .keras) ---
+# models/*.keras
+# models/*.pkl
+
+# --- Dados brutos (Opcional: descomenta se não quiseres subir os .txt da NASA) ---
+# data/*.txt
