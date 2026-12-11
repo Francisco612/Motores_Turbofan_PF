@@ -76,7 +76,7 @@ elif modelo_escolhido == "MLP":
 else:
     rul_prevista = float(cnn(janela_3d, training=False).numpy()[0][0])
 
-# --- 1. MÉTRICAS PRINCIPAIS ---
+# metricas principais
 col1, col2, col3, col4 = st.columns(4)
 col1.metric("Ciclos Registados", f"{len(dados_motor)} ciclos")
 col2.metric("RUL Prevista", f"{rul_prevista:.1f} ciclos")
@@ -91,7 +91,7 @@ elif rul_prevista <= 60:
 else:
     st.success("ESTADO NORMAL: Motor a operar dentro dos parâmetros esperados.")
 
-# --- 2. VISUALIZAÇÃO DOS SENSORES ---
+# visualizacao dos sensores
 st.subheader(f"Evolução Temporal dos Sensores Normalizados ({fd_escolhido})")
 default_sensores = [s for s in ['s_2', 's_4', 's_11', 's_15'] if s in sensores_validos]
 sensores_plot = st.multiselect("Escolha os sensores:", options=sensores_validos, default=default_sensores)

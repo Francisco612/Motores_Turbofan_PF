@@ -1,26 +1,32 @@
 # Manutenção Preditiva em Motores Turbofan: Estimação de RUL com Aprendizagem Profunda
 
-Este repositório contém o desenvolvimento de uma solução de manutenção preditiva aplicada ao conjunto de dados de referência **NASA C-MAPSS** (*Commercial Modular Aero-Propulsion System Simulation*). O objetivo principal consiste na estimação da Vida Útil Remanescente (**RUL** — *Remaining Useful Life*) de motores aeronáuticos turbofan com base em séries temporais multivariadas provenientes de sensores operacionais.
+**Unidade Curricular:** Redes Neuronais e Aprendizagem Profunda (2026/2027)  
+**Curso:** Licenciatura em Inteligência Artificial e Ciência de Dados — Universidade da Beira Interior  
+**Fonte dos Dados:** NASA Prognostics Center of Excellence — *Commercial Modular Aero-Propulsion System Simulation* (C-MAPSS)
+
+Este repositório contém o desenvolvimento completo de uma solução de manutenção preditiva aplicada aos quatro subconjuntos do benchmark **NASA C-MAPSS** (`FD001`, `FD002`, `FD003` e `FD004`). O objetivo consiste na estimação da Vida Útil Remanescente (**RUL** — *Remaining Useful Life*) de motores aeronáuticos turbofan a partir de séries temporais multivariadas recolhidas por sensores operacionais.
 
 ## Arquitetura do Repositório
 
-```text
+```
 ProjetoFinal/
-├── data/                           # Ficheiros originais do benchmark NASA C-MAPSS (FD001 a FD004)
-├── models/                         # Artefactos serializados (modelos .keras e pré-processamento .pkl)
-├── avaliacao_global_cmapss.py      # Pipeline completo de treino, validação e avaliação comparativa (FD001-FD004)
-├── app_prototipo.py                # Aplicação interativa de suporte à decisão desenvolvida em Streamlit
-├── resultados_globais_cmapss.csv   # Métricas consolidadas de desempenho (MAE, RMSE, R2 e tempo de treino)
-├── comparacao_global_rmse.png      # Gráfico comparativo do erro RMSE por subconjunto e arquitetura
-├── requirements.txt                # Dependências Python necessárias para reprodutibilidade
-└── README.md                       # Documentação técnica e instruções de execução
+├── data/                                   # Ficheiros originais do benchmark NASA C-MAPSS (FD001 a FD004)
+├── models/                                 # Artefactos serializados (12 modelos .keras e 4 pacotes prep_FD00x.pkl)
+├── Projeto_Final_CMAPSS_Completo.ipynb     # Caderno experimental completo (AED, experiências, análise de erros e extensões)
+├── avaliacao_global_cmapss.py              # Pipeline automatizado de pré-processamento, treino e avaliação (FD001-FD004)
+├── app_prototipo.py                        # Protótipo funcional interativo desenvolvido em Streamlit
+├── resultados_globais_cmapss.csv           # Métricas consolidadas de desempenho (MAE, RMSE, R2 e tempo de treino)
+├── comparacao_global_rmse.png              # Gráfico comparativo do erro RMSE por subconjunto e arquitetura
+├── requirements.txt                        # Dependências Python necessárias para reprodutibilidade
+└── README.md                               # Documentação técnica e instruções de execução
 ```
 
 ## Metodologia Implementada
 
 1. **Análise Exploratória e Integridade de Dados:**
    * Verificação de ausência de valores omissos (`NaN`) nos conjuntos de treino, teste e referência.
-   * Remoção dinâmica de sensores sem variância informativa (desvio-padrão nulo), retendo 14 sensores relevantes nos subconjuntos de regime único (`FD001` e `FD003`) e adaptando-se automaticamente aos restantes.
+   * Caracterização da distribuição das trajetórias até à falha e identificação dinâmica de variáveis constantes ou sem variância informativa.
+   * Análise da relação entre as condições operacionais e as leituras dos sensores nos cenários de regime único (`FD001`, `FD003`) e de múltiplos regimes (`FD002`, `FD004`).
 
 2. **Pré-processamento e Engenharia de Atributos:**
    * **RUL Clipping:** Limitação do alvo linear de degradação a um patamar máximo de **125 ciclos**, mitigando o ruído associado à fase inicial saudável do motor e alinhando o alvo com o início físico da degradação observada nos sensores.
@@ -63,18 +69,21 @@ Recomenda-se a utilização de um ambiente virtual Python (Python 3.10 ou superi
 
 ## Instruções de Execução
 
-### 1. Treino e Avaliação Global (FD001 a FD004)
-Para executar o pipeline completo de pré-processamento, treino dos quatro modelos, exportação das métricas para CSV e serialização dos modelos treinados na diretoria `models/`:
-
+### 1. Treino Global e Serialização dos Modelos (Opcional se a pasta `models/` já existir)
+Para executar o pipeline completo de pré-processamento, treinar todas as arquiteturas nos subconjuntos `FD001` a `FD004`, exportar a tabela de métricas para CSV e guardar os 12 modelos `.keras` e 4 ficheiros `.pkl` na diretoria `models/`:
 ```bash
 python avaliacao_global_cmapss.py
 ```
 
-### 2. Protótipo Interativo de Suporte à Decisão
-Após garantir que os modelos e artefactos de pré-processamento se encontram na pasta `models/`, iniciar a interface web em Streamlit:
+### 2. Caderno Experimental (Jupyter Notebook)
+O ficheiro `Projeto_Final_CMAPSS_Completo.ipynb` contém toda a análise exploratória, os testes controlados de *RUL clipping* e engenharia de características, a análise de erros assimétricos e a avaliação global. Para acelerar a execução, o notebook carrega diretamente os modelos pré-treinados presentes na pasta `models/`:
+```bash
+jupyter notebook Projeto_Final_CMAPSS_Completo.ipynb
+```
 
+### 3. Protótipo Interativo de Suporte à Decisão (Streamlit)
+Para iniciar a aplicação web de demonstração e diagnóstico por motor:
 ```bash
 streamlit run app_prototipo.py
 ```
-
-A aplicação ficará acessível no navegador através do endereço local indicado no terminal (por omissão, `http://localhost:8501`), permitindo selecionar o subconjunto (`FD001` a `FD004`), o identificador do motor de teste e a arquitetura neuronal (`LSTM`, `MLP` ou `1D-CNN`) para inspeção da RUL prevista e da evolução normalizada dos sensores.
+A interface ficará acessível no navegador através do endereço local indicado no terminal (por omissão, `http://localhost:8501`), permitindo selecionar o subconjunto (`FD001` a `FD004`), o identificador do motor de teste e a arquitetura neuronal (`LSTM`, `MLP` ou `1D-CNN`) para inspeção da RUL prevista, comparação com a RUL real, alertas de manutenção e evolução temporal dos sensores normalizados.
